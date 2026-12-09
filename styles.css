@@ -53,3 +53,38 @@ footer {
   text-align: center;
   padding: 1rem;
 }
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  flex: 1 1 220px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.price {
+  font-weight: bold;
+  color: #27ae60;
+}
+
+.provider {
+  color: #555;
+  font-style: italic;
+}
+
+.details {
+  border-top: 1px solid #eee;
+  padding-top: 0.5rem;
+}
