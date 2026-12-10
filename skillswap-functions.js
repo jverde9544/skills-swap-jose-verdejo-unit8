@@ -3,6 +3,17 @@ function filterSkillsByCategory(skills, category) {
   return skills.filter((skill) => skill.category === category);
 }
 
+function calculateTotalCosts(hourlyRate, hours) {
+  return hourlyRate * hours;
+}
+const calculateTotalCost = calculateTotalCosts;
+
+function matchSkillsToUser(userNeeds, skills) {
+  return skills.filter(
+    (skill) => skill.category === userNeeds.category && skill.price <= userNeeds.maxPrice
+  );
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { filterSkillsByCategory };
+  module.exports = { filterSkillsByCategory, calculateTotalCosts, calculateTotalCost, matchSkillsToUser };
 }
