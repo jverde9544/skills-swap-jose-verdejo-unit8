@@ -55,3 +55,16 @@ document.getElementById('calculate-btn').addEventListener('click', () => {
   const total = calculateTotalCosts(Number(rate), Number(hours));
   result.textContent = `Total: $${total.toFixed(2)}`;
 });
+
+document.getElementById('match-btn').addEventListener('click', () => {
+  const category = document.getElementById('match-category').value;
+  const maxPrice = document.getElementById('max-price').value;
+  const results = document.getElementById('match-results');
+
+  if (maxPrice === '' || Number(maxPrice) < 0) {
+    results.textContent = 'Enter a max price of 0 or more.';
+    return;
+  }
+  const needs = { category, maxPrice: Number(maxPrice) };
+  renderSkills(results, matchSkillsToUser(needs, allSkills));
+});
