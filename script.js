@@ -6,3 +6,38 @@ cards.forEach(card => {
     details.hidden = !details.hidden;
   });
 });
+const allSkills = [
+  { title: 'Python Tutoring', category: 'Programming', price: 20 },
+  { title: 'JavaScript Help', category: 'Programming', price: 25 },
+  { title: 'Guitar Lessons', category: 'Music', price: 15 },
+  { title: 'Resume Review', category: 'Career', price: 0 }
+];
+
+function renderSkills(container, list) {
+  container.innerHTML = '';
+  if (list.length === 0) {
+    container.textContent = 'No skills found.';
+    return;
+  }
+  list.forEach((skill) => {
+    const card = document.createElement('div');
+    card.className = 'skill-card';
+    const title = document.createElement('h3');
+    title.textContent = skill.title;
+    const details = document.createElement('p');
+    const price = skill.price === 0 ? 'Free' : `$${skill.price}/hr`;
+    details.textContent = `${skill.category} - ${price}`;
+    card.append(title, details);
+    container.appendChild(card);
+  });
+}
+
+const skillList = document.getElementById('skill-list');
+
+document.querySelectorAll('[data-category]').forEach((button) => {
+  button.addEventListener('click', () => {
+    renderSkills(skillList, filterSkillsByCategory(allSkills, button.dataset.category));
+  });
+});
+
+renderSkills(skillList, allSkills);
