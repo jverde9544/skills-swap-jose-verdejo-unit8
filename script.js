@@ -6,6 +6,7 @@ cards.forEach(card => {
     details.hidden = !details.hidden;
   });
 });
+
 const allSkills = [
   { title: 'Python Tutoring', category: 'Programming', price: 20 },
   { title: 'JavaScript Help', category: 'Programming', price: 25 },
@@ -41,3 +42,16 @@ document.querySelectorAll('[data-category]').forEach((button) => {
 });
 
 renderSkills(skillList, allSkills);
+
+document.getElementById('calculate-btn').addEventListener('click', () => {
+  const rate = document.getElementById('rate').value;
+  const hours = document.getElementById('hours').value;
+  const result = document.getElementById('cost-result');
+
+  if (rate === '' || hours === '' || Number(rate) < 0 || Number(hours) < 0) {
+    result.textContent = 'Enter a rate and hours of 0 or more.';
+    return;
+  }
+  const total = calculateTotalCosts(Number(rate), Number(hours));
+  result.textContent = `Total: $${total.toFixed(2)}`;
+});
