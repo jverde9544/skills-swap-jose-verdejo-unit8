@@ -1,4 +1,4 @@
-const { filterSkillsByCategory, calculateTotalCosts } = require('../skillswap-functions');
+const { filterSkillsByCategory, calculateTotalCosts, matchSkillsToUser } = require('../skillswap-functions');
 
 const skills = [
   { title: 'Python Tutoring', category: 'Programming', price: 20 },
@@ -34,5 +34,27 @@ describe('calculateTotalCosts', () => {
 
   test('handles decimal hours', () => {
     expect(calculateTotalCosts(25, 1.5)).toBe(37.5);
+  });
+});
+
+describe('matchSkillsToUser', () => {
+  test('matches by category and price', () => {
+    const needs = { category: 'Programming', maxPrice: 30 };
+    expect(matchSkillsToUser(needs, skills)).toEqual([skills[0], skills[1]]);
+  });
+
+  test('filters by max price', () => {
+    const needs = { category: 'Programming', maxPrice: 20 };
+    expect(matchSkillsToUser(needs, skills)).toEqual([skills[0]]);
+  });
+
+  test('returns an empty array for no matches', () => {
+    const needs = { category: 'Cooking', maxPrice: 100 };
+    expect(matchSkillsToUser(needs, skills)).toEqual([]);
+  });
+
+  test('includes free skills', () => {
+    const needs = { category: 'Career', maxPrice: 0 };
+    expect(matchSkillsToUser(needs, skills)).toEqual([skills[3]]);
   });
 });
